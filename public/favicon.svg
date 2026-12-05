@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3d6b41" />
+      <stop offset="0.55" stop-color="#2b4630" />
+      <stop offset="1" stop-color="#1b2d20" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded app tile -->
+  <rect width="64" height="64" rx="15" fill="url(#bg)" />
+
+  <!-- Tree canopy -->
+  <g fill="#e3ece2">
+    <path d="M32 9 23.5 22.5h4.2L19 33.5h5.4L16 45h32l-8.4-11.5H45L36.3 22.5h4.2z" />
+  </g>
+
+  <!-- Trunk -->
+  <rect x="29" y="43" width="6" height="12" rx="2.2" fill="#c7d9c6" />
+</svg>

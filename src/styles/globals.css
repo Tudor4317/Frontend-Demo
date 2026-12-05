@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --ring: 61 107 65;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Scale the whole rem-based type/spacing ladder with the viewport so the UI
+       is not oversized on small laptops or cramped on 4K displays. */
+    font-size: clamp(15px, 0.45vw + 12.5px, 16.5px);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (max-width: 640px) {
+    html {
+      font-size: 15px;
+    }
+  }
+
+  body {
+    @apply text-neutral-800 antialiased;
+    overflow-x: hidden;
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+      Roboto, 'Helvetica Neue', Arial, sans-serif;
+    letter-spacing: -0.005em;
+    background-color: #f6f7f2;
+    background-image:
+      radial-gradient(58rem 58rem at 108% -12%, rgba(61, 107, 65, 0.09), transparent 58%),
+      radial-gradient(46rem 46rem at -12% 112%, rgba(43, 70, 48, 0.07), transparent 58%);
+    background-attachment: fixed;
+  }
+
+  /* Editorial serif for headings gives the product a calmer, less templated
+     feel than the usual all-sans dashboard. */
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Fraunces', 'Iowan Old Style', Georgia, ui-serif, serif;
+    font-optical-sizing: auto;
+    font-variation-settings: 'SOFT' 40, 'WONK' 0;
+    letter-spacing: -0.018em;
+    font-weight: 600;
+  }
+
+  ::selection {
+    background: rgba(61, 107, 65, 0.2);
+  }
+
+  /* Form controls used inline across pages inherit one consistent style. */
+  input:not([type='checkbox']):not([type='radio']):not([type='file']),
+  select,
+  textarea {
+    @apply rounded-xl border border-neutral-300/80 bg-white/90 text-sm text-neutral-800 shadow-sm transition duration-200;
+    @apply placeholder:text-neutral-400;
+  }
+
+  input:not([type='checkbox']):not([type='radio']):not([type='file']):focus,
+  select:focus,
+  textarea:focus {
+    @apply border-primary-500 outline-none ring-2 ring-primary-500/20;
+  }
+
+  input:not([type='checkbox']):not([type='radio']):not([type='file']):disabled,
+  select:disabled,
+  textarea:disabled {
+    @apply cursor-not-allowed bg-neutral-100 text-neutral-500;
+  }
+
+  input[type='checkbox'],
+  input[type='radio'] {
+    accent-color: #3d6b41;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(124, 124, 112, 0.35);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(92, 92, 82, 0.5);
+    background-clip: padding-box;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Frosted paper surface used by the shell and floating panels. */
+  .surface {
+    @apply border border-white/60 bg-white/70 backdrop-blur-xl;
+  }
+
+  .hover-lift {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.35s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-2px);
+  }
+
+  /* Staggered reveal for lists and grids: children fade up in sequence. */
+  .stagger > * {
+    animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .stagger > *:nth-child(1) { animation-delay: 0.02s; }
+  .stagger > *:nth-child(2) { animation-delay: 0.06s; }
+  .stagger > *:nth-child(3) { animation-delay: 0.1s; }
+  .stagger > *:nth-child(4) { animation-delay: 0.14s; }
+  .stagger > *:nth-child(5) { animation-delay: 0.18s; }
+  .stagger > *:nth-child(6) { animation-delay: 0.22s; }
+  .stagger > *:nth-child(7) { animation-delay: 0.26s; }
+  .stagger > *:nth-child(8) { animation-delay: 0.3s; }
+  .stagger > *:nth-child(n + 9) { animation-delay: 0.34s; }
+
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  }
+}
